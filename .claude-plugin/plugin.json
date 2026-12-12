@@ -1,7 +1,7 @@
 {
   "name": "runzumi",
   "displayName": "Runzumi",
-  "version": "0.1.7",
+  "version": "0.1.8",
   "description": "Analyze GitHub Actions runners in Runzumi: job duration, queue time, success rate, base minutes and CI failure logs.",
   "author": {
     "name": "Runzumi"
