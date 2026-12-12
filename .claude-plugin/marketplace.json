@@ -9,7 +9,7 @@
     {
       "name": "runzumi",
       "source": "./",
-      "description": "Analyze GitHub Actions runners in Runzumi: job duration, queue time, success rate, compute costs and CI failure logs."
+      "description": "Analyze GitHub Actions runners in Runzumi: job duration, queue time, success rate, base minutes and CI failure logs."
     }
   ]
 }

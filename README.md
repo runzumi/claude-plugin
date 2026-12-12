@@ -1,6 +1,6 @@
 # Runzumi
 
-Analyze your GitHub Actions runners on [Runzumi](https://runzumi.com) from Claude: job duration, queue time, success rate, compute costs and why a CI job failed.
+Analyze your GitHub Actions runners on [Runzumi](https://runzumi.com) from Claude: job duration, queue time, success rate, base minutes and why a CI job failed.
 
 The plugin is for analytics and investigation. It can't start, cancel or change CI jobs. Setup, billing and repository settings stay on the Runzumi website.
 
@@ -30,7 +30,7 @@ From a terminal, use `claude plugin marketplace add runzumi/claude-plugin` and `
 
 - [connect-runzumi](skills/connect-runzumi/SKILL.md): connect Runzumi, find your workspace and open the dashboard.
 - [explain-ci-slowness](skills/explain-ci-slowness/SKILL.md): find out why CI is slow by comparing job duration, queue time and job attempts.
-- [explain-compute-costs](skills/explain-compute-costs/SKILL.md): explain compute usage and costs for a workspace, a repository or a job.
+- [explain-compute-costs](skills/explain-compute-costs/SKILL.md): explain base minutes for a workspace, a repository or a job.
 - [investigate-failure](skills/investigate-failure/SKILL.md): find out why a GitHub Actions job failed from its details and logs.
 - [choose-runner-size](skills/choose-runner-size/SKILL.md): choose a `runs-on` label and runner size, or check if a larger runner would help.
 
@@ -38,7 +38,7 @@ From a terminal, use `claude plugin marketplace add runzumi/claude-plugin` and `
 
 - Show job duration, queue time and success rate for my repository this week.
 - Why did my GitHub Actions job fail? Use its details and logs.
-- Show my workspace's compute usage and costs for the last 31 days.
+- How many base minutes did my workspace use over the last 30 days?
 
 ## What the plugin connects to
 
