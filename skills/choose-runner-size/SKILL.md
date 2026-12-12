@@ -25,8 +25,6 @@ All Runzumi runners are x64. The label `runzumi-<vCPUs>` runs on Runzumi's defau
 - There are no ARM, GPU, macOS or Windows runners.
 - One base minute equals 120 billed vCPU-seconds. VM billing has a 20-second minimum. Use recorded quantities for past jobs, including price versions 2026-09-29-v1 and 2026-10-04-v2. Use `get_run` for one job and `get_usage` for daily totals. See the [compute usage guide](../explain-compute-costs/SKILL.md).
 
-Public references: https://runzumi.com/llms.txt and https://runzumi.com/runners.json.
-
 ## Choose an image
 
 - For a new workflow, use the short label unless the user requests a fixed image. Runzumi and GitHub can change their default images independently.
@@ -52,22 +50,7 @@ jobs:
     runs-on: runzumi-8-ubuntu-24.04
 ```
 
-Use a matrix to give each job its own size:
-
-```yaml
-jobs:
-  test:
-    strategy:
-      matrix:
-        include:
-          - suite: lint
-            runner: runzumi-2
-          - suite: unit
-            runner: runzumi-4
-          - suite: e2e
-            runner: runzumi-8
-    runs-on: ${{ matrix.runner }}
-```
+For a matrix, assign one label per job. For example, use `runzumi-2` for lint, `runzumi-4` for unit tests and `runzumi-8` for parallel browser tests.
 
 ## Choose a size
 
@@ -75,7 +58,7 @@ jobs:
 - **4 vCPU, 12 GiB:** most builds and test suites. Start here when you do not know.
 - **8 vCPU, 24 GiB:** compiles that use all cores (for example Rust, C++ or large TypeScript builds), Docker image builds, and test runners with many parallel workers.
 - **16 vCPU, 48 GiB:** only under the `runzumi-16` rule above, for work that uses all 16 cores or more than 24 GiB of memory.
-- **Parallel workers:** a larger runner helps only if the tool uses the extra cores. Check the worker setting (for example Jest `--maxWorkers`, Vitest `--maxWorkers`, `pytest -n`, `make -j`, `cargo build -j`). Use `nproc` as a starting point for CPU-bound work. Reduce workers if memory is tight.
+- **Parallel workers:** a larger runner helps only if the tool uses the extra cores. Check the worker count. For CPU-bound work, start with one worker per available core. Reduce workers if memory is tight.
 - **Memory:** allow space for the operating system and services as well as parallel workers. If a single process needs more than 24 GiB, check 16 vCPU eligibility. Splitting tests across runners helps only if each shard fits in memory.
 - **Compute usage.** An 8 vCPU job uses the same base minutes as a 4 vCPU job if its billed time halves. To match the base minutes of an 8 vCPU job, a 16 vCPU job needs to take four ninths of its billed time under v3, or half under paid-plan v4. Billed time includes the VM's start, idle and cleanup time and the 20-second minimum, so it can shrink less than the job's run time.
 

@@ -3,13 +3,13 @@ name: explain-ci-slowness
 description: Use when a Runzumi job is queued, waiting for a runner or slower than expected, or the user asks about GitHub Actions performance.
 ---
 
-Use the Runzumi MCP connection. If the tools are not available or the sign-in expired, use the reconnect flow of the host. Do not ask the user for passwords or tokens. If the connection fails, tell the user why and give the link https://runzumi.com.
+Use the Runzumi MCP connection. If the tools are not available or the sign-in expired, use the reconnect flow of the host. Do not ask the user for passwords or tokens. If the connection fails, explain the error and offer to reconnect.
 
 Use this guide when the user asks why CI is slow or slower than before. General CI questions do not need workspace data.
 
 ## Find the workspace and repository
 
-Use `list_workspaces` to resolve the workspace. For workspace-wide questions, omit `repositoryId` from analytics calls: the backend includes every repository the user can access. Do not enumerate repositories or sum dashboard preview cards to obtain workspace totals. Use `list_repositories` only for a named repository or an explicitly requested repository breakdown. Follow the cursors until you find the repository or `isDone` is true. A search page can be empty and still have more pages. If more than one item matches, ask the user to select one. Use only the IDs that the tools return. If access is denied or expired, stop and offer reconnect or the Runzumi link.
+Use `list_workspaces` to resolve the workspace. For workspace-wide questions, omit `repositoryId` from analytics calls: the backend includes every repository the user can access. Do not enumerate repositories or sum dashboard preview cards to obtain workspace totals. Use `list_repositories` only for a named repository or an explicitly requested repository breakdown. Follow the cursors until you find the repository or `isDone` is true. A search page can be empty and still have more pages. If more than one item matches, ask the user to select one. Use only the IDs that the tools return. If access is denied or expired, stop and offer to reconnect.
 
 A GitHub run URL identifies a workflow run. One workflow run can have many jobs and attempts. To find the job attempt, use `list_runs` and match `githubRunId`, the workflow or job name and `attempt`. Then call `get_run` with the Runzumi `id` as `jobId`. Do not use `githubRunId` or `githubJobId` as `jobId`.
 

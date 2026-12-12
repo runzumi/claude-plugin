@@ -2,8 +2,7 @@
   "name": "runzumi",
   "description": "The Runzumi plugin for analyzing GitHub Actions runners.",
   "owner": {
-    "name": "Runzumi",
-    "email": "contact@runzumi.com"
+    "name": "Runzumi"
   },
   "plugins": [
     {
